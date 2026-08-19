@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "网页收纳器",
+  "short_name": "网页收纳器",
+  "version": "1.2.0",
+  "author": "轻语",
+  "description": "把当前网页收成整页截图、PDF，或带链接的 Markdown。文件只留在本机，不上传。",
+  "homepage_url": "https://github.com/whisper-xiang/web-collector-extension",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "网页收纳器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
