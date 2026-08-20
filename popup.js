@@ -1,4 +1,5 @@
 import { currentTab, cleanFilename, downloadFile, takeBlob } from './shared.js';
+import { mdToDocx } from './md-to-docx.js';
 
 const statusNode = document.querySelector('#status');
 const pageTitle = document.querySelector('#page-title');
@@ -81,6 +82,36 @@ function pageToMarkdown() {
       if (!src || src.startsWith('data:')) return alt;
       return `![${alt}](${abs(src)})`;
     }
+    if (tag === 'table') {
+      const rows = [...node.querySelectorAll('tr')]
+        .map((tr) =>
+          [...tr.children]
+            .filter((cell) => /^(th|td)$/i.test(cell.tagName))
+            .map((cell) =>
+              [...cell.childNodes]
+                .map(walk)
+                .join('')
+                .replace(/\|/g, '\\|')
+                .replace(/\n+/g, ' ')
+                .trim(),
+            ),
+        )
+        .filter((row) => row.length);
+      if (!rows.length) return '';
+      const width = Math.max(...rows.map((row) => row.length));
+      const padded = rows.map((row) => {
+        const next = row.slice();
+        while (next.length < width) next.push('');
+        return next;
+      });
+      const header = padded[0];
+      const lines = [
+        `| ${header.join(' | ')} |`,
+        `| ${header.map(() => '---').join(' | ')} |`,
+        ...padded.slice(1).map((row) => `| ${row.join(' | ')} |`),
+      ];
+      return `\n\n${lines.join('\n')}\n\n`;
+    }
     return inner();
   };
 
@@ -91,22 +122,48 @@ function pageToMarkdown() {
   return `# ${document.title}\n\n> 来源：${location.href}\n\n${body}\n`;
 }
 
+async function extractPageMarkdown() {
+  const tab = await currentTab();
+  const markdown = await chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    func: pageToMarkdown,
+  });
+  const result = markdown[0]?.result;
+  if (!result) throw new Error('未能提取到正文。');
+  return { tab, markdown: result };
+}
+
 async function exportMarkdown() {
   try {
     setBusy(true);
     setStatus('正在提取网页内容…');
-    const tab = await currentTab();
-    const markdown = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: pageToMarkdown,
-    });
-    const result = markdown[0]?.result;
-    if (!result) throw new Error('未能提取到正文。');
+    const { tab, markdown } = await extractPageMarkdown();
     await downloadFile({
-      blob: new Blob([result], { type: 'text/markdown;charset=utf-8' }),
+      blob: new Blob([markdown], { type: 'text/markdown;charset=utf-8' }),
       filename: `${cleanFilename(tab.title)}.md`,
     });
     setStatus('Markdown 已保存到下载文件夹。');
+  } catch (error) {
+    setStatus(`导出失败：${error.message}`, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function exportWord() {
+  try {
+    setBusy(true);
+    setStatus('正在提取网页内容…');
+    const { tab, markdown } = await extractPageMarkdown();
+    setStatus('正在生成 Word…');
+    const bytes = mdToDocx(markdown);
+    await downloadFile({
+      blob: new Blob([bytes], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      }),
+      filename: `${cleanFilename(tab.title)}.docx`,
+    });
+    setStatus('Word 已保存到下载文件夹。');
   } catch (error) {
     setStatus(`导出失败：${error.message}`, true);
   } finally {
@@ -163,6 +220,7 @@ chrome.runtime.onMessage.addListener((message) => {
 });
 
 document.querySelector('#pdf-button').addEventListener('click', printPdf);
+document.querySelector('#word-button').addEventListener('click', exportWord);
 document.querySelector('#markdown-button').addEventListener('click', exportMarkdown);
 document.querySelector('#record-button').addEventListener('click', captureFullPage);
 

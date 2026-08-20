@@ -5,13 +5,13 @@
 扩展主页：https://github.com/whisper-xiang/web-collector-extension  
 联系：请通过 [GitHub Issues](https://github.com/whisper-xiang/web-collector-extension/issues) 联系。
 
-网页收纳器（「本扩展」）是一款在 Chrome 中把当前网页保存为整页截图、PDF 或 Markdown 的工具。本政策说明本扩展如何处理数据。
+网页收纳器（「本扩展」）是一款在 Chrome 中把当前网页保存为整页截图、PDF、Word 或 Markdown 的工具。本政策说明本扩展如何处理数据。
 
 ## 我们收集什么
 
 **本扩展不收集、不上传、不出售用户的个人数据。**
 
-没有账号系统，没有分析 SDK，没有广告，也没有开发者服务器。截图拼接、Markdown 提取、PDF 打印都在你的浏览器本地完成。
+没有账号系统，没有分析 SDK，没有广告，也没有开发者服务器。截图拼接、Markdown 提取、Word 转换、PDF 打印都在你的浏览器本地完成。
 
 ## 仅保存在本机的数据
 
@@ -31,6 +31,8 @@
    在当前标签页打开系统打印面板。请选择「另存为 PDF」。扩展不会代为上传文件。
 3. **导出 Markdown**  
    在当前标签页提取标题、段落、列表和链接（相对地址会转成绝对 URL），生成本地 `.md` 文件并下载。
+4. **导出 Word**  
+   用与 Markdown 相同的正文，在本地生成 A4 `.docx` 并下载。不嵌入、不上传图片。
 
 无法收纳 `chrome://`、Chrome 网上应用店、PDF 查看器等浏览器内部页。
 
@@ -40,7 +42,7 @@
 |------|------|
 | `activeTab` | 仅在你点击扩展后，访问当前标签页 |
 | `scripting` | 在当前页提取正文，或为整页截图滚动、隐藏固定栏 |
-| `downloads` | 把 PNG / Markdown 保存到本机下载位置 |
+| `downloads` | 把 PNG / Markdown / Word 保存到本机下载位置 |
 
 本扩展不申请「读取所有网站」的主机权限，也不会在后台扫描你的浏览记录。
 
@@ -65,13 +67,13 @@ Developer: 轻语 (Qingyu)
 Homepage: https://github.com/whisper-xiang/web-collector-extension  
 Contact: [GitHub Issues](https://github.com/whisper-xiang/web-collector-extension/issues)
 
-Web Collector / 网页收纳器 (the “Extension”) saves the current Chrome tab as a full-page screenshot, PDF, or Markdown file. This policy describes how data is handled.
+Web Collector / 网页收纳器 (the “Extension”) saves the current Chrome tab as a full-page screenshot, PDF, Word, or Markdown file. This policy describes how data is handled.
 
 ## What we collect
 
 **The Extension does not collect, upload, or sell personal data.**
 
-There is no account system, analytics SDK, advertising, or developer backend. Screenshot stitching, Markdown extraction, and printing run locally in your browser.
+There is no account system, analytics SDK, advertising, or developer backend. Screenshot stitching, Markdown extraction, Word conversion, and printing run locally in your browser.
 
 ## Data stored only on your device
 
@@ -88,6 +90,7 @@ The Extension touches **the active tab** only after you click the toolbar icon a
 1. **Full-page screenshot** — scrolls the tab, captures visible slices, stitches a PNG locally, then downloads it. Sticky / fixed bars are hidden during capture so they are not repeated on every slice, then restored.
 2. **Save PDF** — opens the system print dialog. Choose “Save as PDF”. The Extension does not upload the file.
 3. **Export Markdown** — extracts headings, paragraphs, lists, and links (relative URLs become absolute) and downloads a `.md` file.
+4. **Export Word** — uses the same extracted text to build an A4 `.docx` locally. Images are written as captions and links, not uploaded or embedded.
 
 Internal pages such as `chrome://`, the Chrome Web Store, and the built-in PDF viewer cannot be saved.
 
@@ -97,7 +100,7 @@ Internal pages such as `chrome://`, the Chrome Web Store, and the built-in PDF v
 |------|------|
 | `activeTab` | Access the current tab only after you click the Extension |
 | `scripting` | Extract article text, or scroll / hide sticky bars for a full-page capture |
-| `downloads` | Save PNG / Markdown files to your computer |
+| `downloads` | Save PNG / Markdown / Word files to your computer |
 
 The Extension does not request access to all websites and does not scan browsing history in the background.
 

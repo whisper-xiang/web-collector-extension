@@ -13,12 +13,12 @@ https://github.com/whisper-xiang/web-collector-extension/blob/main/PRIVACY.md
 ## Single purpose（单一用途）
 
 ```
-A local-first Chrome tool that saves the current tab as a full-page screenshot, a PDF via the print dialog, or a Markdown file with links. There is no account and no cloud sync. Files stay on the user's device.
+A local-first Chrome tool that saves the current tab as a full-page screenshot, a PDF via the print dialog, a Word .docx file, or a Markdown file with links. There is no account and no cloud sync. Files stay on the user's device.
 ```
 
 中文备忘（不必贴到英文框，供你对照）：
 
-> 把当前标签页收成整页截图、PDF 或带链接的 Markdown。无账号、无云同步。文件只留在用户设备上。
+> 把当前标签页收成整页截图、PDF、Word 或带链接的 Markdown。无账号、无云同步。文件只留在用户设备上。
 
 ---
 
@@ -39,7 +39,7 @@ Injects a short script into the current tab after a user click: to extract headi
 ### `downloads`
 
 ```
-Saves the locally generated PNG or Markdown file through Chrome’s download API. The extension does not upload the file. PDF export uses the system print dialog instead of this permission.
+Saves the locally generated PNG, Markdown, or Word file through Chrome’s download API. The extension does not upload the file. PDF export uses the system print dialog instead of this permission.
 ```
 
 ---

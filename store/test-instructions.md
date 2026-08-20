@@ -19,9 +19,13 @@ B) PDF
 7. Click the toolbar icon again, then「保存 PDF」.
 8. The system print dialog should open. Choose Cancel if you do not want to save a file. That is enough to confirm the path.
 
-C) Markdown
-9. Click the toolbar icon again, then「导出 Markdown」.
-10. A .md file should download. It should start with the page title and include a source URL line.
+C) Word
+9. Click the toolbar icon again, then「导出 Word」.
+10. A .docx file should download. Open it in Word, WPS, or Pages: it should include the page title.
+
+D) Markdown
+11. Click the toolbar icon again, then「导出 Markdown」.
+12. A .md file should download. It should start with the page title and include a source URL line.
 
 Notes
 - No login, no sample credentials.

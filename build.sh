@@ -10,7 +10,7 @@ FILES=(
   manifest.json
   background.js
   popup.html popup.css popup.js
-  shared.js
+  shared.js md-to-docx.js
   wechat-qr.png
   README.md PRIVACY.md LICENSE
 )
